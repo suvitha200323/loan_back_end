@@ -1,0 +1,53 @@
+{% extends 'loan/base.html' %}
+
+{% block title %}Loans{% endblock %}
+
+{% block content %}
+<h2>Loans</h2>
+<a href="{% url 'loan_create' %}">Add New Loan</a>
+<table border="1">
+    <tr>
+        <th>Loan ID</th>
+        <th>Member</th>
+        <th>Principal</th>
+        <th>Balance</th>
+        <th>Interest Rate</th>
+        <th>Method</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    {% for loan in page_obj %}
+    <tr>
+        <td>{{ loan.loan_id }}</td>
+        <td>{{ loan.member.first_name }} {{ loan.member.last_name }}</td>
+        <td>{{ loan.principal_amount }}</td>
+        <td>{{ loan.balance }}</td>
+        <td>{{ loan.interest_rate }}%</td>
+        <td>{{ loan.interest_method }}</td>
+        <td>{{ loan.status }}</td>
+        <td>
+            <a href="{% url 'loan_update' loan.pk %}">Edit</a> |
+            <a href="{% url 'loan_delete' loan.pk %}">Delete</a> |
+            <a href="{% url 'loan_schedule' loan.pk %}">Schedule</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="8">No loans found.</td></tr>
+    {% endfor %}
+</table>
+<div class="pagination">
+  <span class="step-links">
+    {% if page_obj.has_previous %}
+      <a href="?page=1">first</a>
+      <a href="?page={{ page_obj.previous_page_number }}">previous</a>
+    {% endif %}
+
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}">next</a>
+      <a href="?page={{ page_obj.paginator.num_pages }}">last</a>
+    {% endif %}
+  </span>
+</div>
+{% endblock %}

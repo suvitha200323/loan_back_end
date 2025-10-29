@@ -1,0 +1,12 @@
+{% extends 'loan/base.html' %}
+
+{% block title %}Loan Form{% endblock %}
+
+{% block content %}
+<h2>{% if form.instance.pk %}Edit Loan{% else %}Add Loan{% endif %}</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+{% endblock %}

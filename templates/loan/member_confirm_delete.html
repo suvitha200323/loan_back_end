@@ -1,0 +1,13 @@
+{% extends 'loan/base.html' %}
+
+{% block title %}Delete Member{% endblock %}
+
+{% block content %}
+<h2>Confirm Delete</h2>
+<p>Are you sure you want to delete {{ member.first_name }} {{ member.last_name }}?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+    <a href="{% url 'member_list' %}">Cancel</a>
+</form>
+{% endblock %}

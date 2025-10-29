@@ -1,0 +1,48 @@
+{% extends 'loan/base.html' %}
+
+{% block title %}Members{% endblock %}
+
+{% block content %}
+<h2>Members</h2>
+<a href="{% url 'member_create' %}">Add New Member</a>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Active</th>
+        <th>Actions</th>
+    </tr>
+    {% for member in page_obj %}
+    <tr>
+        <td>{{ member.member_id }}</td>
+        <td>{{ member.first_name }} {{ member.last_name }}</td>
+        <td>{{ member.email }}</td>
+        <td>{{ member.phone_number }}</td>
+        <td>{{ member.is_active }}</td>
+        <td>
+            <a href="{% url 'member_update' member.pk %}">Edit</a> |
+            <a href="{% url 'member_delete' member.pk %}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">No members found.</td></tr>
+    {% endfor %}
+</table>
+<div class="pagination">
+  <span class="step-links">
+    {% if page_obj.has_previous %}
+      <a href="?page=1">first</a>
+      <a href="?page={{ page_obj.previous_page_number }}">previous</a>
+    {% endif %}
+
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}">next</a>
+      <a href="?page={{ page_obj.paginator.num_pages }}">last</a>
+    {% endif %}
+  </span>
+</div>
+{% endblock %}
